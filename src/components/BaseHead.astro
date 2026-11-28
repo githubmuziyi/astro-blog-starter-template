@@ -20,9 +20,35 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+{import.meta.env.DEV ? (
+	<style is:inline>
+		@font-face {
+			font-family: "TsangerJinKai04";
+			src: url("/fonts/TsangerJinKai04-W03.ttf") format("truetype");
+			font-weight: 400;
+			font-display: swap;
+			unicode-range: U+0000-FFFF;
+		}
+	</style>
+) : (
+	<style is:inline>
+		@font-face {
+			font-family: "TsangerJinKai04";
+			src: url("/fonts/TsangerJinKai04-W03-content.woff2") format("woff2");
+			font-weight: 400;
+			font-display: swap;
+			unicode-range: U+0100-FFFF;
+		}
+		/* The smaller face takes precedence for Latin-1 and the homepage's Chinese text. */
+		@font-face {
+			font-family: "TsangerJinKai04";
+			src: url("/fonts/TsangerJinKai04-W03-base.woff2") format("woff2");
+			font-weight: 400;
+			font-display: swap;
+			unicode-range: U+0000-00FF, U+4E3B, U+4EBA, U+57CE, U+5927, U+FF0C;
+		}
+	</style>
+)}
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

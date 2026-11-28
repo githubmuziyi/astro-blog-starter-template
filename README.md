@@ -40,6 +40,13 @@ The `src/content/` directory contains "collections" of related Markdown and MDX 
 
 Any static assets, like images, can be placed in the `public/` directory.
 
+## 博客发布约定
+
+1. 在 `src/content/blog/` 用 Markdown 或 MDX 写文章。参考同类文章的 frontmatter，填写 `title`、`description`、`pubDate`、`category` 和 `heroImage`。按主题沿用已有分类的拼写和大小写。更新已发布的文章时沿用原有 slug。
+2. 使用站点的 `BlogPost.astro` 布局和全站排版。导入外部文章时，把正文放进现有模板，保留原文标题、文字、作者与来源、代码、图片、图注和链接。
+3. 原文有头图时，使用原图。原文没有头图时，参考同类文章的视觉风格制作一张。新图按文章模板的 **1020 × 510 px（2:1）** 制作，兼顾 **720 × 360 px** 的列表显示。优先导出 WebP，以 **300 KB 以内**为压缩目标，兼顾清晰度。将头图放在 `public/images/`，并在 `heroImage` 填写对应的 `/images/…` 路径。
+4. 使用全站的仓耳今楷和备用字体。`npm run build` 会根据当次生成的页面自动刷新 WOFF2 子集，常用字和正文按需加载。构建后检查文章详情、博客列表和分类入口，确认头图、代码块和链接正常。
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
