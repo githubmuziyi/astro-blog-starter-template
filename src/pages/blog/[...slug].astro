@@ -3,6 +3,11 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { render } from 'astro:content';
 
+const originalArticles = import.meta.glob<string>('../../content/blog/*.html', {
+	query: '?raw',
+	import: 'default',
+});
+
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return posts.map((post) => ({
@@ -13,6 +18,13 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
+const originalArticle = originalArticles[`../../content/blog/${post.id}.html`];
+if (originalArticle) {
+	return new Response(await originalArticle(), {
+		headers: { 'Content-Type': 'text/html; charset=utf-8' },
+	});
+}
+
 const { Content } = await render(post);
 ---
 
